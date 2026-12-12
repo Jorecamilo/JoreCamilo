@@ -52,6 +52,16 @@ export function createAudioTest(field, { tracks = [], onTrackChange = () => {}, 
     return true;
   }
   function update() {
+    const track = playable()[trackIndex];
+    if (track) {
+      panel.querySelector('.audio-titulo').textContent = track.title;
+      panel.setAttribute('aria-label', `Reproductor de ${track.title}`);
+      if (mini) {
+        mini.setAttribute('aria-label', `Minirreproductor de ${track.title}`);
+        mini.querySelector('.mini-heading span').firstChild.textContent = `${track.number}. ${track.title}`;
+        mini.querySelector('input').setAttribute('aria-label', `Posición de ${track.title}`);
+      }
+    }
     const valid = Number.isFinite(audio.duration) && audio.duration > 0;
     play.disabled = !url || !valid || !!pending; seek.disabled = play.disabled;
     const available = playable();
@@ -188,7 +198,7 @@ export function createAudioTest(field, { tracks = [], onTrackChange = () => {}, 
   function activateSession() {
     if (!session) return;
     sessionActive = true;
-    if (typeof MediaMetadata !== 'undefined') session.metadata = new MediaMetadata({ title: 'Madravilla', artist: 'JoreCamilo ∞ Magdalena', album: 'El pecado original (2026)' });
+    if (typeof MediaMetadata !== 'undefined') session.metadata = new MediaMetadata({ title: playable()[trackIndex]?.title ?? 'Madravilla', artist: 'JoreCamilo ∞ Magdalena', album: 'El pecado original (2026)' });
     setSessionAction('play', async () => {
       if (pending) { pending.resume = true; syncSession(); return; }
       if (!url) return;
@@ -210,6 +220,12 @@ export function createAudioTest(field, { tracks = [], onTrackChange = () => {}, 
   for (const event of ['play', 'pause', 'ended', 'loadedmetadata', 'timeupdate', 'ratechange', 'seeked']) audio.addEventListener(event, syncSession);
   return {
     get isOpen() { return !panel.hidden; },
+    select(id) {
+      const target = playable().findIndex(track => track.id === id);
+      if (target < 0) return false;
+      if (target !== trackIndex) { trackIndex = target; history = []; loadQuality(0, intendedPlaying); }
+      update(); return true;
+    },
     show() { if (!url) loadQuality(); panel.hidden = false; activateSession(); field.dataset.audioTest = 'true'; field.setAttribute('aria-hidden', 'false'); update(); },
     conceal() { openVolume(false); panel.hidden = true; delete field.dataset.audioTest; update(); } ,
     hide() { releaseSession(); openVolume(false); clear(); panel.hidden = true; delete field.dataset.audioTest; field.setAttribute('aria-hidden', 'true'); },
