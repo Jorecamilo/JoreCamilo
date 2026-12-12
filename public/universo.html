@@ -111,7 +111,7 @@
       }
     }
     .indice-contenido > ul { flex: none; width: max-content; max-width: 100%; margin: auto; text-align: left; }
-    .piezas-rama { display: block; width: 100%; text-align: left; }
+    .piezas-rama { display: block; width: 100%; text-align: center; }
     .album-link { color: inherit; text-decoration: none; display: inline-block; padding: 6px 0; }
     .album-link:focus-visible { outline: 1px dotted currentColor; outline-offset: 3px; }
     .categoria-trigger, .album-trigger, .territorio-sub-trigger, #oximoron-trigger {
@@ -146,14 +146,16 @@
     .indice .piezas-hijos {
       display: block;
       margin: 6px 0 0;
-      padding: 0 0 0 30px;
+      padding: 0;
+      text-align: center;
       font-size: 13px;
       line-height: 1.5;
       letter-spacing: 0.08em;
     }
-    .album-trigger, .territorio-sub-trigger { display: grid; grid-template-columns: 10px minmax(0, 1fr); width: 100%; text-align: left; min-height: 32px; }
+    .album-trigger, .territorio-sub-trigger { display: grid; grid-template-columns: 10px minmax(0, max-content) 10px; justify-content: center; width: 100%; text-align: center; min-height: 32px; }
     .indice .canciones { margin: 4px 0 0; padding-left: 36px; font-size: 12px; line-height: 1.7; letter-spacing: 0.03em; list-style: decimal; }
-    .indice .territorio-entradas { display: block; margin: 4px 0 6px; padding-left: 30px; font-size: 12px; line-height: 1.7; letter-spacing: 0.03em; }
+    .indice .territorio-entradas { display: block; margin: 4px 0 6px; padding: 0; text-align: center; font-size: 12px; line-height: 1.7; letter-spacing: 0.03em; }
+    #obras-filtros { justify-content: center; }
     .indice .canciones li { padding-left: 2px; }
     .pieza-campo {
       position: fixed;
